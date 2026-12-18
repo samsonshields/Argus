@@ -23,10 +23,23 @@ public sealed class InvestigationsController(InvestigationService service, ILogg
     [HttpGet("{id:guid}/workflow")]
     public Task<WorkflowSummary> Workflow(Guid id, [FromServices] WorkflowService workflow, CancellationToken ct)
         => workflow.SummaryAsync(id, ct);
+    public const string IdempotencyHeader = "Idempotency-Key";
     [HttpPost]
-    public async Task<ActionResult<InvestigationResponse>> Create(InvestigationRequest request, CancellationToken ct)
+    public async Task<ActionResult<InvestigationResponse>> Create(InvestigationRequest request,
+        [FromHeader(Name = IdempotencyHeader)] string? idempotencyKey, CancellationToken ct)
     {
-        var result = await service.CreateAsync(request, ct);
+        if (idempotencyKey is null)
+        {
+            var created = await service.CreateAsync(request, ct);
+            logger.LogInformation("Created investigation {InvestigationId}", created.Id);
+            return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
+        }
+        if (!Guid.TryParseExact(idempotencyKey, "D", out var requestId))
+            return Problem(statusCode: 400, title: "Idempotency-Key must be a UUID.");
+        var (result, replayed) = await service.CreateOnceAsync(requestId, request, ct);
+        // Echo the key so clients can tell this server honoured it.
+        Response.Headers[IdempotencyHeader] = requestId.ToString();
+        if (replayed) return Ok(result);
         logger.LogInformation("Created investigation {InvestigationId}", result.Id);
         return CreatedAtAction(nameof(Get), new { id = result.Id }, result);
     }

@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text.Json;
 using Argus.Core.DTOs;
 using Argus.Core.Entities;
 using Argus.Core.Enums;
@@ -16,6 +18,26 @@ public sealed class InvestigationService(IInvestigationRepository repository)
         entity.Update(request);
         await repository.AddAsync(entity, ct);
         return entity.ToResponse();
+    }
+    /// <summary>
+    /// Creates at most one investigation per client request ID. A repeat with the same content
+    /// returns the original, even if an analyst has since edited it. Replayed is true for repeats.
+    /// </summary>
+    public async Task<(InvestigationResponse Result, bool Replayed)> CreateOnceAsync(
+        Guid requestId, InvestigationRequest request, CancellationToken ct)
+    {
+        var hash = Convert.ToHexStringLower(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(request)));
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            if (await repository.FindByClientRequestAsync(requestId, ct) is var (existing, existingHash))
+                return existingHash == hash ? (existing.ToResponse(), true)
+                    : throw new Argus.Core.Exceptions.SourceException(409, "This Idempotency-Key was already used for a different investigation.");
+            var entity = new Investigation();
+            entity.Update(request);
+            if (await repository.TryAddAsync(entity, new InvestigationClientRequest(requestId, entity.Id, hash), ct))
+                return (entity.ToResponse(), false);
+        }
+        throw new InvalidOperationException("Client request ID was claimed but could not be read.");
     }
     public async Task<InvestigationResponse?> UpdateAsync(Guid id, InvestigationRequest request, CancellationToken ct)
     {

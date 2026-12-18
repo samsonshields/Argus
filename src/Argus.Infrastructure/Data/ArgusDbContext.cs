@@ -34,6 +34,12 @@ public sealed class ArgusDbContext(DbContextOptions<ArgusDbContext> options) : D
         entity.Property(x => x.UpdatedAt).HasConversion(v => v, v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
         entity.HasIndex(x => x.Status);
         entity.HasIndex(x => x.UpdatedAt);
+        var clientRequest = modelBuilder.Entity<InvestigationClientRequest>();
+        clientRequest.ToTable("InvestigationClientRequests");
+        clientRequest.HasKey(x => x.RequestId);
+        clientRequest.HasIndex(x => x.InvestigationId);
+        clientRequest.Property(x => x.RequestHash).IsRequired().HasMaxLength(64);
+        clientRequest.HasOne<Investigation>().WithMany().HasForeignKey(x => x.InvestigationId).OnDelete(DeleteBehavior.Cascade);
         entity.ToTable(t =>
         {
             t.HasCheckConstraint("CK_Investigations_Title", "length(trim(Title)) BETWEEN 1 AND 200");

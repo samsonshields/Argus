@@ -20,6 +20,26 @@ public sealed class InvestigationRepository(ArgusDbContext db) : IInvestigationR
         return await query.OrderByDescending(x => x.UpdatedAt).ThenBy(x => x.Id).ToListAsync(ct);
     }
     public Task<Investigation?> FindAsync(Guid id, CancellationToken ct) => db.Investigations.FirstOrDefaultAsync(x => x.Id == id, ct);
+    public async Task<(Investigation Investigation, string RequestHash)?> FindByClientRequestAsync(Guid requestId, CancellationToken ct)
+    {
+        var match = await db.Set<InvestigationClientRequest>().AsNoTracking()
+            .Where(r => r.RequestId == requestId)
+            .Join(db.Investigations.AsNoTracking(), r => r.InvestigationId, i => i.Id, (r, i) => new { i, r.RequestHash })
+            .FirstOrDefaultAsync(ct);
+        return match is null ? null : (match.i, match.RequestHash);
+    }
+    public async Task<bool> TryAddAsync(Investigation investigation, InvestigationClientRequest request, CancellationToken ct)
+    {
+        db.AddRange(investigation, request);
+        try { await db.SaveChangesAsync(ct); return true; }
+        catch (DbUpdateException ex) when (ex.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteExtendedErrorCode: 1555 })
+        {
+            // SQLITE_CONSTRAINT_PRIMARYKEY: a concurrent request with the same ID won. Nothing was saved.
+            db.Entry(investigation).State = EntityState.Detached;
+            db.Entry(request).State = EntityState.Detached;
+            return false;
+        }
+    }
     public async Task AddAsync(Investigation investigation, CancellationToken ct)
     {
         db.Add(investigation);

@@ -193,3 +193,11 @@ foreign-key constraints remain in force. Backup metadata is embedded in an archi
 manifest, not a new mutable table. The archive contains a SQLite online snapshot with
 its migration history; restore checks compatibility and the referenced original files
 before installing a new data directory.
+
+## Phase 8 migration: InvestigationClientRequests
+
+Adds InvestigationClientRequests(RequestId primary key, InvestigationId, RequestHash) with
+an index on InvestigationId and a CASCADE foreign key to Investigations. A row is written
+in the same transaction as the investigation it created, so a request ID belongs to at most
+one investigation. RequestHash is the SHA-256 of the original request body. Investigations
+itself is unchanged, and investigations created without a key have no row.
