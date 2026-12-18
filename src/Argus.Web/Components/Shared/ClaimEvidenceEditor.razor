@@ -6,7 +6,7 @@
 @if (error is not null) { <p role="alert" class="error">@error</p> }
 @foreach (var evidence in Claim.Evidence)
 {
-    <figure class="citation" data-relationship="@evidence.Relationship"><p class="evidence-kind"><strong class="tag @(evidence.Relationship switch { EvidenceRelationship.SUPPORTS => "tag-reviewed", EvidenceRelationship.CONTRADICTS => "tag-alert", _ => "tag-muted" })">@evidence.Relationship</strong>
+    <figure class="citation" data-relationship="@evidence.Relationship"><p class="evidence-kind"><strong class="tag @(evidence.Relationship switch { EvidenceRelationship.SUPPORTS => "tag-reviewed", EvidenceRelationship.CONTRADICTS => "tag-alert", _ => "tag-muted" })">@StatusTag.Humanize($"{evidence.Relationship}")</strong>
         <ReliabilityGrade Grade="evidence.Reliability" Prefix="Manual source reliability" /></p>
     <blockquote>@evidence.Quote</blockquote><figcaption><a href="@($"/sources/{evidence.SourceId}")">@evidence.SourceTitle</a><span class="mono">UTF-16 @evidence.Start–@evidence.End</span>
     <details><summary>Snapshot provenance</summary><p>@evidence.SnapshotId</p><code>@evidence.TextHash</code></details></figcaption>

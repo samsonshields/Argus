@@ -39,7 +39,7 @@
             {
                 <div class="mention-row @(evidence?.Mention.Id == mention.Id ? "selected" : null)" data-status="@mention.Status">
                     <div class="record-main"><button class="record-title" disabled="@busy" @onclick="() => SelectAsync(mention.Id)">@mention.Text</button>
-                        <div class="meta"><span class="tag tag-type">@mention.OriginalType</span><StatusTag Value="mention.Status" /><span>@mention.SourceTitle</span></div></div>
+                        <div class="meta"><span class="tag tag-type">@StatusTag.Humanize($"{mention.OriginalType}")</span><StatusTag Value="mention.Status" /><span>@mention.SourceTitle</span></div></div>
                     @if (mention.EntityId.HasValue) { <a href="@($"/entities/{mention.EntityId}")">Approved entity</a> }</div>
             }
             </div>

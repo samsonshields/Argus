@@ -1,16 +1,16 @@
-# ARGUS
+# Deckard
 
 **A local-first OSINT analysis workstation that keeps every analytical judgment traceable
 to the evidence behind it.**
 
-## Why ARGUS exists
+## Why Deckard exists
 
 Open-source investigations often fail in quiet ways. A report gets cited, but nobody can
 find the exact passage later. A software tool proposes a connection, and it ends up in the
 final product without anyone checking it. Two sources disagree, and the disagreement
 disappears because a clean narrative is easier to write.
 
-ARGUS is built to prevent those failures. Original documents are preserved and hashed.
+Deckard is built to prevent those failures. Original documents are preserved and hashed.
 Machine-extracted entities, relationships and dates are proposals until an analyst reviews
 them. Contradictions stay visible until they are actually resolved. Reports include only
 reviewed findings, each with a citation back to its source.
@@ -23,7 +23,7 @@ offline.
 The design draws on the tradecraft standards in Intelligence Community Directive 203
 (*Analytic Standards*):
 
-| Tradecraft standard | How ARGUS supports it |
+| Tradecraft standard | How Deckard supports it |
 | --- | --- |
 | Describe the quality and credibility of sources | Preserved originals with hashes, analyst-assigned reliability, recorded extraction limits |
 | Express and explain uncertainties | Confidence recorded as analyst judgment with reasoning; vague dates stay unresolved instead of being guessed |
@@ -32,7 +32,7 @@ The design draws on the tradecraft standards in Intelligence Community Directive
 | Explain change or consistency of judgments | Reports are unchangeable snapshots, so you can compare assessments over time |
 | Use effective visual information | Reviewed relationship graph, chronological timeline and map with uncertainty radii |
 
-ARGUS is a personal research project. It is not accredited for classified use and does
+Deckard is a personal research project. It is not accredited for classified use and does
 not claim to comply with any directive.
 
 **Workflow:** collect documents → review entities → explore connections → reconstruct
@@ -97,6 +97,9 @@ pins the SDK and requirements-lock.txt reproduces the tested Python/model enviro
 No Docker, paid API, hosted LLM, Node runtime or runtime model download is required.
 Initial installation needs internet; normal local analysis works offline.
 
+Deckard was first called ARGUS. The old name remains only in code identifiers, so the
+commands below use `Argus.sln`, `src/Argus.*` projects and `ARGUS_*` environment variables.
+
 From the repository root in PowerShell:
 
 ```powershell
@@ -133,7 +136,7 @@ configuration; run one API/worker per data directory. See [setup and troubleshoo
 The example data directory is Git-ignored. Without an override, `dotnet run` uses
 `src/Argus.Api/data`. Keep the database and documents together. `.env.example` documents
 configuration; .NET does not automatically load it. Keep services bound to loopback:
-ARGUS is single-user and has no authentication or public-hosting hardening.
+Deckard is single-user and has no authentication or public-hosting hardening.
 
 ## Verify and recover
 

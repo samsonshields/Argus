@@ -95,7 +95,7 @@ Confidence, supporting/contradictory/context labels, reasoning, conflict explana
 and unresolved warnings remain visible. Associations alone never establish wrongdoing.
 
 Each factual finding references a generated P-number anchor. Reference entries contain
-the exact quotation, source title/ID, local ARGUS source route, snapshot ID/hash, original
+the exact quotation, source title/ID, local Deckard source route, snapshot ID/hash, original
 hash, retrieval time and exact UTF-16 offsets. Attributed URLs are text and are not fetched.
 User text is HTML-encoded and Markdown-escaped; generated static anchors are the only
 raw HTML. The UI shows an encoded Markdown preview and offers an attachment, without

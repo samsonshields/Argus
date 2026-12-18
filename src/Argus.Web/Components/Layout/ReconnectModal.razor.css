@@ -21,15 +21,15 @@
 
 
 #components-reconnect-modal {
-    background-color: #161618;
-    color: #fafafa;
-    border: 1px solid #6b6b70 !important;
+    background-color: #ffffff;
+    color: #1c2b33;
+    font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     width: 20rem;
     margin: 20vh auto;
     padding: 2rem;
     border: 0;
-    border-radius: 3px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    border-radius: 24px;
+    box-shadow: 0 16px 48px rgb(28 43 51 / 0.16);
     opacity: 0;
     transition: display 0.5s allow-discrete, overlay 0.5s allow-discrete;
     animation: components-reconnect-modal-fadeOutOpacity 0.5s both;
@@ -43,7 +43,7 @@
 }
 
 #components-reconnect-modal::backdrop {
-    background-color: rgba(0, 0, 0, 0.75);
+    background-color: rgb(28 43 51 / 0.35);
     animation: components-reconnect-modal-fadeInOpacity 0.5s ease-in-out;
     opacity: 1;
 }
@@ -91,20 +91,22 @@
 }
 
 #components-reconnect-modal button {
-    border: 1px solid #fafafa;
-    background-color: #fafafa;
-    color: #0f0f0f;
+    border: 0;
+    background-color: #0064e0;
+    color: #ffffff;
+    font: inherit;
     font-weight: 600;
+    min-height: 44px;
     padding: 6px 24px;
-    border-radius: 3px;
+    border-radius: 999px;
 }
 
     #components-reconnect-modal button:hover {
-        background-color: #ffffff;
+        background-color: #0057c2;
     }
 
     #components-reconnect-modal button:active {
-        background-color: #fafafa;
+        background-color: #004aa6;
     }
 
 .components-rejoining-animation {
@@ -115,7 +117,7 @@
 
     .components-rejoining-animation div {
         position: absolute;
-        border: 3px solid #fafafa;
+        border: 3px solid #0064e0;
         opacity: 1;
         border-radius: 50%;
         animation: components-rejoining-animation 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;

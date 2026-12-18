@@ -5,7 +5,7 @@
 @inject TemporalApiClient Client
 @inject SourceClient Sources
 @inject IntelligenceApiClient Intelligence
-<PageTitle>ARGUS | Timeline</PageTitle>
+<PageTitle>Deckard | Timeline</PageTitle>
 <InvestigationNav Id="Id" />
 <div class="page-head">
     <div>
@@ -42,7 +42,7 @@ else if (events is not null)
     {
         <li data-status="@item.Status" class="@(selected?.Id == item.Id ? "selected" : null)"><span class="timeline-date">@TemporalDisplay.Date(item)</span>
             <div class="timeline-body"><button class="timeline-title" disabled="@busy" @onclick="() => SelectAsync(item.Id)">@item.Title</button>
-            <div class="meta"><span class="tag tag-type">@item.Type</span><StatusTag Value="item.Status" /><span>@item.Evidence.Count citations</span></div></div></li>
+            <div class="meta"><span class="tag tag-type">@StatusTag.Humanize($"{item.Type}")</span><StatusTag Value="item.Status" /><span>@item.Evidence.Count citations</span></div></div></li>
     }
     </ol>
     <div class="pager"><button disabled="@(busy || page <= 1)" @onclick="() => PageAsync(-1)">Previous events</button><button disabled="@(busy || page * 20 >= events.Total)" @onclick="() => PageAsync(1)">Next events</button></div>

@@ -9,20 +9,20 @@ web
 ## Users
 
 Primary: portfolio reviewers such as hiring managers and engineers. They usually meet
-ARGUS through the README screenshots, the fictional Operation Meridian demo and a short
+Deckard through the README screenshots, the fictional Operation Meridian demo and a short
 local run. In a few minutes they need to see real full-stack, NLP, graph and analytical
 depth, and see that the tool handles uncertainty honestly.
 
 Secondary, and the user the product is modeled on: an OSINT analyst or investigative
 researcher. This person collects public-source documents, reviews machine-proposed
 entities and relationships, rebuilds timelines and places, and writes assessments
-backed by evidence. Everything ARGUS shows must still make sense as this person's
+backed by evidence. Everything Deckard shows must still make sense as this person's
 real workflow. The portfolio audience judges the tool by how believable that
 workflow is.
 
 ## Product Purpose
 
-ARGUS is a local-first OSINT analysis workstation. It turns unstructured public-source
+Deckard is a local-first OSINT analysis workstation. It turns unstructured public-source
 documents into a structured, traceable analytical workspace, and it never overstates
 how reliable automatically extracted findings are. Success means a reviewer can follow
 the whole chain: collect documents, review entities, explore connections, reconstruct
@@ -32,7 +32,7 @@ separate.
 
 ## Positioning
 
-ARGUS is an analyst's workstation, not a news aggregator or an AI chatbot. Its
+Deckard is an analyst's workstation, not a news aggregator or an AI chatbot. Its
 distinguishing mechanism is human review over deterministic, local processing.
 Proposals stay proposals until approved, every claim cites exact snapshot passages
 with original hashes, contradictions stay unresolved instead of being smoothed over,
@@ -76,7 +76,8 @@ connection for normal analysis.
 
 ## Brand Commitments
 
-- The name is ARGUS (Analytical Research, Graphs, and Unified Sources).
+- The name is Deckard. It was first called ARGUS, which survives only in code identifiers:
+  project names (`Argus.*`), environment variables (`ARGUS_*`) and the `X-Argus-TraceId` header.
 - Voice is precise, sober and evidentiary. Copy states limits plainly (see README
   disclaimers) and never dramatizes.
 - Binding semantic color meanings: amber marks warnings and uncertain findings,
@@ -84,8 +85,8 @@ connection for normal analysis.
   information.
 - No decorative military graphics, surveillance or targeting motifs, and no
   "hacker" neon.
-- The current dark navy/charcoal palette with muted cyan is the incumbent starting
-  point, not a binding identity. A future redesign may replace it.
+- The interface follows the ATLAS design language (light mist and white surfaces, Figtree,
+  blue for action). See `docs/design.md`.
 
 ## Evidence on Hand
 

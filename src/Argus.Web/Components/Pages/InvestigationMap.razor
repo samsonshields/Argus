@@ -7,7 +7,7 @@
 @inject TemporalApiClient Client
 @inject IntelligenceApiClient Intelligence
 @inject IJSRuntime JS
-<PageTitle>ARGUS | Geography</PageTitle>
+<PageTitle>Deckard | Geography</PageTitle>
 <InvestigationNav Id="Id" />
 <div class="page-head">
     <div>
@@ -35,9 +35,9 @@
 @if (tileError) { <p role="status" class="notice">Online tiles are unavailable. The coordinate grid and reviewed markers remain usable.</p> }
 <div class="map-canvas" @ref="canvas" role="region" aria-label="Investigation map" tabindex="0"></div>
 <ul class="map-legend" aria-label="Map key">
-    <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="#fafafa" stroke="#fafafa" stroke-width="2" /></svg>Exact location</li>
-    <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="rgba(246,183,4,.15)" stroke="#f6b704" stroke-width="1.2" /><circle cx="9" cy="9" r="3.5" fill="#f6b704" /></svg>Approximate location with uncertainty radius</li>
-    <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="rgba(100,167,255,.2)" stroke="#64a7ff" stroke-width="2" /></svg>Event at a location</li>
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="#1c2b33" stroke="#1c2b33" stroke-width="2" /></svg>Exact location</li>
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="rgba(184,116,0,.14)" stroke="#b87400" stroke-width="1.2" /><circle cx="9" cy="9" r="3.5" fill="#b87400" /></svg>Approximate location with uncertainty radius</li>
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="rgba(0,100,224,.18)" stroke="#0064e0" stroke-width="2" /></svg>Event at a location</li>
 </ul>
 <p class="muted">The coordinate grid works offline. Loading the optional online basemap sends viewport tile requests to OpenStreetMap. Attribution and browser caching are retained; no tile downloads or geocoding are performed.</p>
 @if (data is null && error is null) { <p role="status">Loading geography…</p> }
@@ -70,7 +70,7 @@ else if (data is not null)
 @if (selectedEvent is not null)
 {
     <section class="panel inspector"><h2>@selectedEvent.Title</h2>
-    <div class="meta"><span class="mono">@TemporalDisplay.Date(selectedEvent)</span><span class="tag tag-type">@selectedEvent.Type</span></div>
+    <div class="meta"><span class="mono">@TemporalDisplay.Date(selectedEvent)</span><span class="tag tag-type">@StatusTag.Humanize($"{selectedEvent.Type}")</span></div>
     <p>@selectedEvent.Description</p>
     <p class="muted">The marker uses its associated location's precision and uncertainty.</p>
     @foreach (var e in selectedEvent.Evidence) { <figure class="citation"><blockquote>@e.Quote</blockquote><figcaption><a href="@($"/sources/{e.SourceId}")">@e.SourceTitle</a><span>snapshot <code>@e.TextHash</code></span></figcaption></figure> }
