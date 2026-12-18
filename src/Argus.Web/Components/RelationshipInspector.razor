@@ -6,7 +6,7 @@
     <section class="panel relationship-detail inspector">
         <h2>Relationship evidence</h2>
         <p class="relation-pair"><strong>@relation.SourceName @(Relationship.Directed(relation.Type) ? "→" : "↔") @relation.TargetName</strong></p>
-        <div class="meta"><span class="tag tag-type">@relation.Type</span><StatusTag Value="relation.Status" /><span>@relation.ApprovedEvidenceCount reviewed passages</span><span>@relation.ProposedEvidenceCount pending passages</span></div>
+        <div class="meta"><span class="tag tag-type">@StatusTag.Humanize($"{relation.Type}")</span><StatusTag Value="relation.Status" /><span>@relation.ApprovedEvidenceCount reviewed passages</span><span>@relation.ProposedEvidenceCount pending passages</span></div>
         <p class="muted">Origin: @relation.Origin. Co-occurrence is not proof of a substantive connection.</p>
         @if (relation.RetiredReason is not null) { <p class="error">@relation.RetiredReason</p> }
         @if (!string.IsNullOrEmpty(relation.Notes)) { <p>Analyst reasoning: @relation.Notes</p> }

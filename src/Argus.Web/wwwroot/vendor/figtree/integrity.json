@@ -1,0 +1,12 @@
+{
+  "package": "@astryxdesign/theme-neutral",
+  "version": "0.7.25",
+  "source": "Copied from the ATLAS web app's installed theme package (node_modules/@astryxdesign/theme-neutral/fonts)",
+  "license": "SIL Open Font License 1.1 (figtree.LICENSE.txt)",
+  "woff2Sha256": {
+    "figtree-latin-400-normal.woff2": "8f98dd642986f1fa39c45b89665a57372897c235b36028e0e4a136e43dc5f8ab",
+    "figtree-latin-500-normal.woff2": "953a6a4294b1205a1b4d4b9e5529478e8c9e1c5a67a9aa24a551414cd85b6f51",
+    "figtree-latin-600-normal.woff2": "367d713287918784702563518f59239989da815c80d3c7337686b9816635a08b",
+    "figtree-latin-700-normal.woff2": "7ec4f08d09f91d349917dd6592f6aaae66d8fe1bbd58fa24707961e79236616e"
+  }
+}

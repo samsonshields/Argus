@@ -118,7 +118,7 @@ public static partial class BackupArchive
         await using (var reader = await command.ExecuteReaderAsync(ct)) if (await reader.ReadAsync(ct)) throw Invalid("Database foreign-key check failed.");
         var migrations = new List<string>(); command.CommandText = "SELECT MigrationId FROM __EFMigrationsHistory ORDER BY MigrationId";
         await using (var reader = await command.ExecuteReaderAsync(ct)) while (await reader.ReadAsync(ct)) migrations.Add(reader.GetString(0));
-        if (migrations.Count == 0) throw Invalid("Backup database has no ARGUS migration history.");
+        if (migrations.Count == 0) throw Invalid("Backup database has no Deckard migration history.");
         using (var context = new ArgusDbContext(new DbContextOptionsBuilder<ArgusDbContext>().UseSqlite(connection).Options))
             if (!context.Database.GetMigrations().Take(migrations.Count).SequenceEqual(migrations)) throw Invalid("Backup migration history is incompatible with this ARGUS version.");
         var originals = new List<BackupFile>(); command.CommandText = "SELECT Id, FilePath, FileSize, ContentHash FROM Sources ORDER BY FilePath";

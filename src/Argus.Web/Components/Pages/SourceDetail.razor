@@ -1,7 +1,7 @@
 @page "/sources/{Id:guid}"
 @rendermode InteractiveServer
 @inject SourceClient Sources
-<PageTitle>ARGUS | Source viewer</PageTitle>
+<PageTitle>Deckard | Source viewer</PageTitle>
 @if (error is not null) { <ErrorNotice Message="@error" /> }
 @if (loading) { <p role="status">Loading source…</p> }
 else if (item is not null)
@@ -11,7 +11,7 @@ else if (item is not null)
     <div class="page-head">
         <div>
             <h1>@item.Source.Title</h1>
-            <div class="meta"><span class="tag tag-type">@item.Source.SourceType</span><StatusTag Value="item.Source.ProcessingStatus" />
+            <div class="meta"><span class="tag tag-type">@StatusTag.Humanize($"{item.Source.SourceType}")</span><StatusTag Value="item.Source.ProcessingStatus" />
                 <ReliabilityGrade Grade="item.Source.Reliability" />@if (item.Source.Publisher is not null) { <span>@item.Source.Publisher</span> }</div>
         </div>
         <div class="actions">

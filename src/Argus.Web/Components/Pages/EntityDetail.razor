@@ -2,7 +2,7 @@
 @rendermode InteractiveServer
 @inject IntelligenceApiClient Client
 @inject NavigationManager Navigation
-<PageTitle>ARGUS | Entity evidence</PageTitle>
+<PageTitle>Deckard | Entity evidence</PageTitle>
 @if (error is not null) { <ErrorNotice Message="@error" /> }
 @if (entity is null && error is null) { <p role="status">Loading entity…</p> }
 else if (entity is not null)
@@ -12,7 +12,7 @@ else if (entity is not null)
     <div class="page-head">
         <div>
             <h1>@entity.Name</h1>
-            <div class="meta"><span class="tag tag-type">@entity.Type</span><StatusTag Value="ReviewStatus.APPROVED" Text="Analyst approved" />
+            <div class="meta"><span class="tag tag-type">@StatusTag.Humanize($"{entity.Type}")</span><StatusTag Value="ReviewStatus.APPROVED" Text="Analyst approved" />
                 <span>@entity.MentionCount approved mentions</span>
                 <span>Known aliases: @(entity.Aliases.Count == 0 ? "None" : string.Join(", ", entity.Aliases))</span></div>
         </div>

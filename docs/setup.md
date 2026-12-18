@@ -1,6 +1,6 @@
 # Local setup and verification
 
-ARGUS is a single-user local workstation. The verified target is Windows x64 with
+Deckard is a single-user local workstation. The verified target is Windows x64 with
 .NET SDK 10.0.102/runtime 10.0.2, Python 3.14.6 and installed Microsoft Edge.
 Python 3.12+ is the project minimum; the complete lockfile reproduces the tested
 Windows/Python 3.14 environment. Other operating systems have not been verified.
@@ -28,7 +28,7 @@ The lockfile includes the trained English model's pinned URL and all test packag
 If you use requirements-dev.txt instead, separately install the trained model with
 `python -m spacy download en_core_web_sm` using the venv interpreter. Installation
 requires internet; runtime NLP/graph/coordinate-grid use existing local assets offline.
-No Docker, paid service, hosted LLM or Node runtime is required to run ARGUS.
+No Docker, paid service, hosted LLM or Node runtime is required to run Deckard.
 
 ## Start three local services
 
@@ -152,5 +152,5 @@ It does not write to SQLite directly or install fixture data during normal start
 
 Application logs are structured JSON. API requests include trace ID, route template,
 status and duration; submitted documents, query text and parser exception details are
-not logged by ARGUS. See [quality and recovery contracts](quality-contracts.md) for
+not logged by Deckard. See [quality and recovery contracts](quality-contracts.md) for
 limits, privacy and recovery semantics.

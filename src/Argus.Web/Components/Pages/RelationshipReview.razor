@@ -1,7 +1,7 @@
 @page "/investigations/{Id:guid}/relationships"
 @rendermode InteractiveServer
 @inject GraphApiClient Client
-<PageTitle>ARGUS | Relationships</PageTitle>
+<PageTitle>Deckard | Relationships</PageTitle>
 <InvestigationNav Id="Id" />
 <div class="page-head">
     <div>
@@ -28,7 +28,7 @@ else if (items is not null)
         {
             <div class="relationship-row @(selected == relationship.Id ? "selected" : null)" data-status="@relationship.Status">
                 <div class="record-main"><button class="record-title" disabled="@busy" @onclick="() => selected = relationship.Id">@relationship.SourceName / @relationship.TargetName</button>
-                <div class="meta"><span class="tag tag-type">@relationship.Type</span><StatusTag Value="relationship.Status" /><span>@relationship.ApprovedEvidenceCount reviewed passages</span><span>@relationship.ProposedEvidenceCount pending</span></div></div></div>
+                <div class="meta"><span class="tag tag-type">@StatusTag.Humanize($"{relationship.Type}")</span><StatusTag Value="relationship.Status" /><span>@relationship.ApprovedEvidenceCount reviewed passages</span><span>@relationship.ProposedEvidenceCount pending</span></div></div></div>
         }
         </div>
     }

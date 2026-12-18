@@ -1,4 +1,4 @@
-# ARGUS development plan
+# Deckard development plan
 
 Current scope: Phases 1-7 complete. Phase 7 completion gate passed.
 
@@ -353,7 +353,7 @@ Phase 6 completion gate passed. Phase 7 was subsequently authorized below.
 - Confidence, source reliability and contradiction resolution are analyst judgments, not
   independently calculated truth. Reports explicitly retain these distinctions and uncertainty.
 - Markdown attachments and an encoded text preview are implemented; PDF export and editable
-  HTML reports are not. Reference source routes are local ARGUS routes; exported reports also
+  HTML reports are not. Reference source routes are local Deckard routes; exported reports also
   retain IDs, exact quotations, offsets and hashes for provenance outside the running UI.
 - Reports preserve review state at generation time. Later corrections require a new report;
   earlier snapshots are retained. Claims/evidence use soft removal with audit history and no restore UI.
@@ -465,6 +465,20 @@ Verification (`scripts/verify.ps1 -Full`): zero build warnings/errors; 164 .NET 
 all six smoke suites passed, including the mobile no-overflow check and the
 zero-external-request assertion. Accessible names, labels and smoke-test hooks were preserved.
 Other browser engines and physical devices remain unverified.
+
+## Deckard rebrand and ATLAS interface (2026-12-17)
+
+Visual redesign of Argus.Web and the user-facing name only; no API, Core, schema or migration
+change. Code identifiers (`Argus.*`, `ARGUS_*`, `X-Argus-TraceId`) keep the original name.
+See design.md.
+
+- [x] Rename the product to Deckard in page titles, header, footer, favicon and docs.
+- [x] Replace the dark console theme with the ATLAS light design language; vendor Figtree (OFL).
+- [x] Re-validate the evidence palette for light surfaces; update graph, map and legend colors.
+- [ ] Regenerate `docs/screenshots/` with the Meridian smoke test (they still show the old theme).
+
+Verification: zero build warnings/errors; 186 .NET tests (84 unit, 102 integration) passed.
+Pages were checked against the Meridian demo at 1440px and 400px in Chrome on macOS.
 
 ## Post-Phase 7: candidate review and graph filter corrections
 

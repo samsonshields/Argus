@@ -2,7 +2,7 @@
 @rendermode InteractiveServer
 @inject IntelligenceApiClient Client
 @inject InvestigationClient Investigations
-<PageTitle>ARGUS | Entities</PageTitle>
+<PageTitle>Deckard | Entities</PageTitle>
 <InvestigationNav Id="Id" />
 <div class="page-head">
     <div>
@@ -27,7 +27,7 @@ else if (investigation is not null)
                 <thead><tr><th scope="col">Canonical name</th><th scope="col">Classification</th><th scope="col" class="num">Approved mentions</th></tr></thead>
                 <tbody>
                 @foreach (var entity in items.Items)
-                { <tr><td><a href="@($"/entities/{entity.Id}")">@entity.Name</a></td><td><span class="tag tag-type">@entity.Type</span></td><td class="num">@entity.MentionCount</td></tr> }
+                { <tr><td><a href="@($"/entities/{entity.Id}")">@entity.Name</a></td><td><span class="tag tag-type">@StatusTag.Humanize($"{entity.Type}")</span></td><td class="num">@entity.MentionCount</td></tr> }
                 </tbody></table></div>
         }
         <div class="pager"><button disabled="@(page == 1)" @onclick="() => PageAsync(-1)">Previous entities</button><span>Page @(page) / @items.Total entities</span>

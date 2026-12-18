@@ -4,15 +4,17 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0f0f0f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f1f4f7" />
     <base href="/" />
     <ResourcePreloader />
-    <link rel="preload" href="@Assets["vendor/ibm-plex-sans/ibm-plex-sans-latin-wght-normal.woff2"]" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="@Assets["vendor/figtree/figtree-latin-400-normal.woff2"]" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="@Assets["vendor/figtree/figtree-latin-700-normal.woff2"]" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="@Assets["vendor/leaflet/leaflet.css"]" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <ImportMap />
-    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="@Assets["favicon.svg"]" />
+    <link rel="alternate icon" type="image/png" href="favicon.png" />
     <HeadOutlet />
 </head>
 
