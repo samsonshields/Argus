@@ -1,7 +1,7 @@
 # Interface direction
 
 Deckard is a local evidence workstation for open-source research. Its interface follows the
-ATLAS design language (the Astryx neutral theme with ATLAS's Daylight tokens): a light mist
+Stelline design language (the Astryx neutral theme with Stelline's Daylight tokens): a light mist
 stage with white surfaces, Figtree type, one rounded pill header, blue for action, large
 rounded figures and hairline tables. It keeps the analytic conventions researchers already
 read fluently: UTC time, ICD 203 confidence wording and Admiralty-style source grades. It
@@ -52,7 +52,7 @@ set below 13px except the map's coordinate grid. Prose uses `--measure` (64ch) w
   fill with a 10px radius. Quiet actions are ghost buttons, and destructive actions use a red wash.
 * **Fields:** inputs and selects are 52px white pills with a #b4c0cc border and a blue focus
   ring; text areas use a 20px radius.
-* **Panels:** mist surfaces with a 28px radius and no border, like ATLAS figures.
+* **Panels:** mist surfaces with a 28px radius and no border, like Stelline figures.
 * **Lists and tables:** white, with a 1px rule border, 20px radius and mist table headers.
   The selected row gets the selection wash and a 3px blue inset bar. Review state shows as a
   left rule: solid teal for approved, dashed amber for proposed, red for failed.

@@ -85,7 +85,7 @@ connection for normal analysis.
   information.
 - No decorative military graphics, surveillance or targeting motifs, and no
   "hacker" neon.
-- The interface follows the ATLAS design language (light mist and white surfaces, Figtree,
+- The interface follows the Stelline design language (light mist and white surfaces, Figtree,
   blue for action). See `docs/design.md`.
 
 ## Evidence on Hand
