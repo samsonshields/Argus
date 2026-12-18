@@ -1,4 +1,4 @@
-/* Deckard evidence workstation, in the ATLAS design language (Astryx neutral theme with ATLAS's
+/* Deckard evidence workstation, in the Stelline design language (Astryx neutral theme with Stelline's
    Daylight tokens): Figtree, a mist stage with white surfaces, a pill header, Meta blue for action,
    large rounded figures and hairline tables. Color is reserved for evidence state: teal = analyst
    reviewed, amber = machine proposed, red = contradiction / failure / destructive, blue = action and
@@ -11,7 +11,7 @@
 @font-face { font-family: "Figtree"; font-style: normal; font-weight: 700; font-display: fallback; src: url("vendor/figtree/figtree-latin-700-normal.woff2") format("woff2"); }
 
 :root{color-scheme:light;
-    /* ATLAS Daylight tokens. */
+    /* Stelline Daylight tokens. */
     --mist: #f1f4f7;
     --paper: #ffffff;
     --ink: #1c2b33;
@@ -63,7 +63,7 @@ body:has(.marking-top) { --stick: var(--marking-height); }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-/* The dashboard is ATLAS's landing stage: mist ground with a white header pill. Workspaces are white with a mist pill. */
+/* The dashboard is Stelline's landing stage: mist ground with a white header pill. Workspaces are white with a mist pill. */
 body:has(.hero) { background: var(--mist); }
 img, svg { max-width: 100%; }
 
@@ -113,7 +113,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 
 .shell { min-height: 100vh; display: flex; flex-direction: column; }
 body:has(.marking-top) .shell { min-height: calc(100vh - 2 * var(--marking-height)); }
-/* Header: one pill, white on the mist stage and mist on white workspaces, as in ATLAS. */
+/* Header: one pill, white on the mist stage and mist on white workspaces, as in Stelline. */
 .topbar { position: sticky; top: var(--stick); z-index: 800; padding: 16px var(--gutter); background: var(--paper); }
 body:has(.hero) .topbar { background: var(--mist); }
 .topbar-inner {
@@ -159,7 +159,7 @@ main { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margi
 .breadcrumb a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
 .breadcrumb .tag { margin-left: 6px; }
 .crumb-sep { color: var(--rule-strong); }
-/* Investigation sections use ATLAS's nav pills: the current one sits on mist. */
+/* Investigation sections use Stelline's nav pills: the current one sits on mist. */
 .investigation-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 16px; font-weight: 500; }
 .investigation-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--ink); }
 .investigation-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -193,7 +193,7 @@ button:disabled, button:disabled:hover { opacity: .45; cursor: default; backgrou
 .pager > span { order: -1; margin-right: auto; }
 
 /* ---------- Forms ---------- */
-/* Controls follow ATLAS's toolbar: white pills with a control border and a blue focus ring. */
+/* Controls follow Stelline's toolbar: white pills with a control border and a blue focus ring. */
 label { display: block; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 input, select, textarea {
     display: block; width: 100%; margin-top: 8px; min-height: 52px; padding: 0 18px;
@@ -234,14 +234,14 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .field.wide { grid-column: 1 / -1; }
 .form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 
-/* Filter rows read as ATLAS's toolbar: controls on the page, bottom-aligned, no box. */
+/* Filter rows read as Stelline's toolbar: controls on the page, bottom-aligned, no box. */
 .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin: 20px 0; padding: 8px 0 4px; }
 .filters > label { flex: 1 1 180px; min-width: 0; }
 .filters > label:has(> input[type=checkbox]) { flex: 0 1 auto; align-self: center; padding-top: 26px; }
 .filters > button { flex-shrink: 0; min-height: 52px; }
 
 /* ---------- Surfaces ---------- */
-/* Panels are ATLAS figures: mist, large radius, no border. */
+/* Panels are Stelline figures: mist, large radius, no border. */
 .panel { background: var(--mist); border-radius: var(--radius-xl); padding: 28px; margin: 20px 0; }
 .panel > :first-child { margin-top: 0; }
 .panel > :last-child { margin-bottom: 0; }
@@ -302,7 +302,7 @@ dl.facts code { color: var(--ink); }
 .flag::before { content: ""; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid var(--proposed); }
 
 /* ---------- Record lists ---------- */
-/* Lists and tables use ATLAS's table frame: hairline border, container radius. */
+/* Lists and tables use Stelline's table frame: hairline border, container radius. */
 .records { border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--paper); margin: 14px 0; overflow: hidden; }
 .records > :not(:last-child) { border-bottom: 1px solid var(--rule); }
 .investigation-row, .relationship-row, .mention-row, .job-row {
@@ -387,7 +387,7 @@ mark { background: #ffe8a8; color: var(--ink); padding: 1px 3px; border-radius: 
 .inspector .meta { margin: -2px 0 12px; }
 
 /* ---------- Dashboard ---------- */
-/* Pipeline counts are ATLAS's headline numbers on white feature cards. */
+/* Pipeline counts are Stelline's headline numbers on white feature cards. */
 .pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: stage; }
 .pipeline li { padding: 24px 24px 22px; background: var(--paper); border-radius: var(--radius-lg); counter-increment: stage; }
 .stage-name { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); font-weight: 500; }

@@ -466,16 +466,16 @@ all six smoke suites passed, including the mobile no-overflow check and the
 zero-external-request assertion. Accessible names, labels and smoke-test hooks were preserved.
 Other browser engines and physical devices remain unverified.
 
-## Deckard rebrand and ATLAS interface (2026-12-17)
+## Deckard rebrand and Stelline interface (2026-12-17)
 
 Visual redesign of Argus.Web and the user-facing name only; no API, Core, schema or migration
 change. Code identifiers (`Argus.*`, `ARGUS_*`, `X-Argus-TraceId`) keep the original name.
 See design.md.
 
 - [x] Rename the product to Deckard in page titles, header, footer, favicon and docs.
-- [x] Replace the dark console theme with the ATLAS light design language; vendor Figtree (OFL).
+- [x] Replace the dark console theme with the Stelline light design language; vendor Figtree (OFL).
 - [x] Re-validate the evidence palette for light surfaces; update graph, map and legend colors.
-- [ ] Regenerate `docs/screenshots/` with the Meridian smoke test (they still show the old theme).
+- [x] Regenerate `docs/screenshots/` with the Meridian smoke test (`scripts/smoke_demo.py`, Chrome on macOS, 2026-12-18).
 
 Verification: zero build warnings/errors; 186 .NET tests (84 unit, 102 integration) passed.
 Pages were checked against the Meridian demo at 1440px and 400px in Chrome on macOS.
