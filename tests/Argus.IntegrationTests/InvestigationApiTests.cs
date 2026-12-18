@@ -113,13 +113,59 @@ public sealed class InvestigationApiTests : IDisposable
         using var client = factory.CreateClient();
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ArgusDbContext>();
-        Assert.Equal(7, (await db.Database.GetAppliedMigrationsAsync()).Count());
+        Assert.Equal(8, (await db.Database.GetAppliedMigrationsAsync()).Count());
         Assert.Empty(await db.Database.GetPendingMigrationsAsync());
         await Assert.ThrowsAsync<Microsoft.Data.Sqlite.SqliteException>(() => db.Database.ExecuteSqlRawAsync(
             "INSERT INTO Investigations (Id,Title,Description,Status,CreatedAt,UpdatedAt) VALUES ('bad',' ','','Active','2026-01-01','2026-01-01')"));
         var missing = await client.GetAsync($"{Route}/{Guid.NewGuid()}");
         Assert.Equal("application/problem+json", missing.Content.Headers.ContentType?.MediaType);
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/health")).StatusCode);
+    }
+    private static Task<HttpResponseMessage> PostOnce(HttpClient client, string key, InvestigationRequest request)
+    {
+        var message = new HttpRequestMessage(HttpMethod.Post, Route) { Content = JsonContent.Create(request, options: Json) };
+        message.Headers.Add("Idempotency-Key", key);
+        return client.SendAsync(message);
+    }
+    [Fact]
+    public async Task IdempotencyKeyCreatesOneInvestigationAcrossRepeatsRestartsAndRaces()
+    {
+        var key = Guid.NewGuid().ToString();
+        var request = new InvestigationRequest { Title = "Adler Nord", Description = "Eldon handoff", Region = "DEU" };
+        Guid id;
+        using (var factory = new TestApi(directory))
+        using (var client = factory.CreateClient())
+        {
+            var first = await PostOnce(client, key, request);
+            Assert.Equal(HttpStatusCode.Created, first.StatusCode);
+            Assert.Equal(key, first.Headers.GetValues("Idempotency-Key").Single());
+            id = (await first.Content.ReadFromJsonAsync<InvestigationResponse>(Json))!.Id;
+            // An analyst's later edit does not turn a repeat into a conflict.
+            await client.PutAsJsonAsync($"{Route}/{id}", new InvestigationRequest { Title = "Renamed", Region = "DEU" }, Json);
+            var repeat = await PostOnce(client, key, request);
+            Assert.Equal(HttpStatusCode.OK, repeat.StatusCode);
+            Assert.Equal(key, repeat.Headers.GetValues("Idempotency-Key").Single());
+            Assert.Equal(id, (await repeat.Content.ReadFromJsonAsync<InvestigationResponse>(Json))!.Id);
+            var changed = await PostOnce(client, key, new InvestigationRequest { Title = "Different", Region = "DEU" });
+            Assert.Equal(HttpStatusCode.Conflict, changed.StatusCode);
+            Assert.Equal(HttpStatusCode.BadRequest, (await PostOnce(client, "not-a-uuid", request)).StatusCode);
+            var plain = await client.PostAsJsonAsync(Route, request, Json);
+            Assert.False(plain.Headers.Contains("Idempotency-Key"));
+            var raced = Guid.NewGuid().ToString();
+            var responses = await Task.WhenAll(Enumerable.Range(0, 6).Select(_ => PostOnce(client, raced, request)));
+            Assert.Single(responses, r => r.StatusCode == HttpStatusCode.Created);
+            Assert.All(responses, r => Assert.True(r.IsSuccessStatusCode));
+            var ids = await Task.WhenAll(responses.Select(async r => (await r.Content.ReadFromJsonAsync<InvestigationResponse>(Json))!.Id));
+            Assert.Single(ids.Distinct());
+            Assert.Equal(3, (await client.GetFromJsonAsync<List<InvestigationResponse>>(Route, Json))!.Count);
+        }
+        using (var factory = new TestApi(directory))
+        using (var client = factory.CreateClient())
+        {
+            var afterRestart = await PostOnce(client, key, request);
+            Assert.Equal(HttpStatusCode.OK, afterRestart.StatusCode);
+            Assert.Equal(id, (await afterRestart.Content.ReadFromJsonAsync<InvestigationResponse>(Json))!.Id);
+        }
     }
     public void Dispose()
     {

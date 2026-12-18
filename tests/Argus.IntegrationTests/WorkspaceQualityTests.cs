@@ -47,7 +47,7 @@ public sealed class WorkspaceQualityTests : IDisposable
             Assert.Equal(3, archive.Entries.Count); Assert.NotNull(archive.GetEntry("database/argus.db"));
             await using var manifestStream = archive.GetEntry("manifest.json")!.Open();
             var manifest = (await JsonSerializer.DeserializeAsync<BackupManifest>(manifestStream, Json))!;
-            Assert.Equal(1, manifest.FormatVersion); Assert.Equal(7, manifest.Migrations.Count); Assert.Equal(DateTimeKind.Utc, manifest.CreatedAt.Kind);
+            Assert.Equal(1, manifest.FormatVersion); Assert.Equal(8, manifest.Migrations.Count); Assert.Equal(DateTimeKind.Utc, manifest.CreatedAt.Kind);
         }
         var restoredPath = Path.Combine(directory, "restored"); var restored = await BackupArchive.RestoreAsync(archivePath, restoredPath, CancellationToken.None);
         Assert.Equal(1, restored.DocumentCount);

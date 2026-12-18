@@ -6,7 +6,7 @@ GUID IDs, ISO UTC timestamps and YYYY-MM-DD scope dates.
 | Method | Route | Result |
 | --- | --- | --- |
 | GET | /investigations?search=term&status=Active | 200 array; filters optional |
-| POST | /investigations | 201 object and Location header |
+| POST | /investigations | 201 object and Location header. Optional `Idempotency-Key: <UUID>` header: a repeat with the same body returns 200 and the original investigation, even after later edits; the same key with a different body returns 409; a key that isn't a UUID returns 400. Keyed responses repeat the header so clients can confirm support |
 | GET | /investigations/{id} | 200 object or 404 |
 | GET | /investigations/{id}/workflow | 200 review-state counts (sources, mentions, proposed/approved for entities (mentions), relationships, events, locations and claims, unresolved contradictions, reports), `nextStep` and `nextStepCount`; 404 missing. Unresolved contradictions are reported but never become the next step. |
 | PUT | /investigations/{id} | 200 replacement metadata or 404 |

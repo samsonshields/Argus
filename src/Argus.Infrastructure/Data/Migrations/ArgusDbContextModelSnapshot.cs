@@ -546,6 +546,27 @@ namespace Argus.Infrastructure.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Argus.Core.Entities.InvestigationClientRequest", b =>
+                {
+                    b.Property<Guid>("RequestId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("InvestigationId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RequestHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("RequestId");
+
+                    b.HasIndex("InvestigationId");
+
+                    b.ToTable("InvestigationClientRequests", (string)null);
+                });
+
             modelBuilder.Entity("Argus.Core.Entities.LocationEvidence", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1122,6 +1143,15 @@ namespace Argus.Infrastructure.Data.Migrations
                         .HasForeignKey("MergedIntoId", "InvestigationId")
                         .HasPrincipalKey("Id", "InvestigationId")
                         .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Argus.Core.Entities.InvestigationClientRequest", b =>
+                {
+                    b.HasOne("Argus.Core.Entities.Investigation", null)
+                        .WithMany()
+                        .HasForeignKey("InvestigationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Argus.Core.Entities.LocationEvidence", b =>
